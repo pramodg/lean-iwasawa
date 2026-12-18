@@ -20,7 +20,7 @@ Maybe these should be in mathlib.
 
 namespace AlgEquiv
 
-theorem continuous_autCongr
+theorem _root_.Iwasawalib.AlgEquiv.continuous_autCongr
     {R A₁ A₂ : Type*} [Field R] [Field A₁] [Field A₂] [Algebra R A₁] [Algebra R A₂]
     (ϕ : A₁ ≃ₐ[R] A₂) : Continuous ϕ.autCongr := by
   refine ϕ.autCongr.toMonoidHom.continuous_iff.2 fun s h1 hs ↦ ?_
@@ -46,8 +46,8 @@ def continuousAutCongr
     {R A₁ A₂ : Type*} [Field R] [Field A₁] [Field A₂] [Algebra R A₁] [Algebra R A₂]
     (ϕ : A₁ ≃ₐ[R] A₂) : (A₁ ≃ₐ[R] A₁) ≃ₜ* A₂ ≃ₐ[R] A₂ where
   toMulEquiv := ϕ.autCongr
-  continuous_toFun := ϕ.continuous_autCongr
-  continuous_invFun := ϕ.symm.continuous_autCongr
+  continuous_toFun := Iwasawalib.AlgEquiv.continuous_autCongr ϕ
+  continuous_invFun := Iwasawalib.AlgEquiv.continuous_autCongr ϕ.symm
 
 section autCongrOfSurjective
 

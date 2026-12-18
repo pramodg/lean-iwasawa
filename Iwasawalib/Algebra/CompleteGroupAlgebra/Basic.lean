@@ -41,25 +41,28 @@ namespace MonoidAlgebra
 variable (R G : Type*) [CommSemiring R] [Monoid G]
 
 /-- The `augmentation` is the map from `R[G]` to `R` sending `1 • g` to `1` for all `g` in `G`. -/
-noncomputable def augmentation : R[G] →ₐ[R] R := lift R R G 1
+noncomputable def _root_.Iwasawalib.MonoidAlgebra.augmentation : R[G] →ₐ[R] R := lift R R G 1
 
-theorem augmentation_apply (x : R[G]) : augmentation R G x = x.coeff.sum fun _ r ↦ r := by
-  simp [augmentation, lift_apply]
+theorem augmentation_apply (x : R[G]) :
+    Iwasawalib.MonoidAlgebra.augmentation R G x = x.coeff.sum fun _ r ↦ r := by
+  simp [Iwasawalib.MonoidAlgebra.augmentation, lift_apply]
 
 @[simp]
-theorem augmentation_single (g : G) (r : R) : augmentation R G (single g r) = r := by
+theorem _root_.Iwasawalib.MonoidAlgebra.augmentation_single (g : G) (r : R) :
+    Iwasawalib.MonoidAlgebra.augmentation R G (single g r) = r := by
   simp [augmentation_apply]
 
 theorem augmentation_comp_lsingle (g : G) :
-    (augmentation R G : R[G] →ₗ[R] R) ∘ₗ lsingle g = .id := by
+    (Iwasawalib.MonoidAlgebra.augmentation R G : R[G] →ₗ[R] R) ∘ₗ lsingle g = .id := by
   ext1; simp
 
-theorem augmentation_surjective : Function.Surjective (augmentation R G) :=
-  (show Function.LeftInverse _ _ from augmentation_single R G 1).surjective
+theorem augmentation_surjective : Function.Surjective (Iwasawalib.MonoidAlgebra.augmentation R G) :=
+  (show Function.LeftInverse _ _ from Iwasawalib.MonoidAlgebra.augmentation_single R G 1).surjective
 
 @[simp]
 theorem augmentation_comp_mapDomainAlgHom (H : Type*) [Monoid H] (f : G →* H) :
-    (augmentation R H).comp (mapDomainAlgHom R R f) = augmentation R G := by
+    (Iwasawalib.MonoidAlgebra.augmentation R H).comp (mapDomainAlgHom R R f) =
+      Iwasawalib.MonoidAlgebra.augmentation R G := by
   ext; simp
 
 end MonoidAlgebra
@@ -142,7 +145,7 @@ section augmentation
 
 /-- The `augmentation` is the map from `R⟦G⟧` to `R`. -/
 noncomputable def augmentation : R⟦G⟧ →ₐ[R] R :=
-  (MonoidAlgebra.augmentation R _).comp (proj R G ⊤)
+  (Iwasawalib.MonoidAlgebra.augmentation R _).comp (proj R G ⊤)
 
 -- should not be a simp lemma
 theorem augmentation_apply (x : R⟦G⟧) :
@@ -157,7 +160,7 @@ theorem augmentation_apply (x : R⟦G⟧) :
   | smul r x hx => rw [map_smul, hx]; rfl
 
 theorem augmentation_eq_augmentation_comp_proj (N : OpenNormalSubgroup G) :
-    augmentation R G = (MonoidAlgebra.augmentation R _).comp (proj R G N) := by
+    augmentation R G = (Iwasawalib.MonoidAlgebra.augmentation R _).comp (proj R G N) := by
   have hle : N ≤ ⊤ := fun x _ ↦ Set.mem_univ x
   rw [augmentation, ← mapDomainAlgHom_comp_proj R G hle, ← AlgHom.comp_assoc,
     MonoidAlgebra.augmentation_comp_mapDomainAlgHom]
@@ -350,10 +353,11 @@ variable {G} {H : Type*} [Group H] [TopologicalSpace H] (f : G →* H) (hf : Con
 noncomputable def map : R⟦G⟧ →ₐ[R] R⟦H⟧ :=
   lift R H
     (fun N ↦ (MonoidAlgebra.mapDomainAlgHom R R
-      (QuotientGroup.map (N.comap f hf).toSubgroup N.toSubgroup f le_rfl)).comp
-        (proj R G (N.comap f hf)))
+      (QuotientGroup.map (Iwasawalib.OpenNormalSubgroup.comap f hf N).toSubgroup N.toSubgroup f le_rfl)).comp
+        (proj R G (Iwasawalib.OpenNormalSubgroup.comap f hf N)))
     fun N₁ N₂ hle ↦ by
-      have hle' : N₁.comap f hf ≤ N₂.comap f hf := Subgroup.comap_mono hle
+      have hle' : Iwasawalib.OpenNormalSubgroup.comap f hf N₁ ≤ Iwasawalib.OpenNormalSubgroup.comap f hf N₂ :=
+        Subgroup.comap_mono hle
       rw [← mapDomainAlgHom_comp_proj R G hle']
       simp_rw [← AlgHom.comp_assoc, ← MonoidAlgebra.mapDomainAlgHom_comp]
       congr 2
@@ -361,13 +365,13 @@ noncomputable def map : R⟦G⟧ →ₐ[R] R⟦H⟧ :=
 
 theorem map_apply_coe (x : R⟦G⟧) (N : OpenNormalSubgroup H) :
     (map R f hf x).1 N = MonoidAlgebra.mapDomainAlgHom R R
-      (QuotientGroup.map (N.comap f hf).toSubgroup N.toSubgroup f le_rfl)
-        (proj R G (N.comap f hf) x) := lift_apply_coe ..
+      (QuotientGroup.map (Iwasawalib.OpenNormalSubgroup.comap f hf N).toSubgroup N.toSubgroup f le_rfl)
+        (proj R G (Iwasawalib.OpenNormalSubgroup.comap f hf N) x) := lift_apply_coe ..
 
 theorem proj_comp_map (N : OpenNormalSubgroup H) :
     (proj R H N).comp (map R f hf) = (MonoidAlgebra.mapDomainAlgHom R R
-      (QuotientGroup.map (N.comap f hf).toSubgroup N.toSubgroup f le_rfl)).comp
-        (proj R G (N.comap f hf)) := proj_comp_lift ..
+      (QuotientGroup.map (Iwasawalib.OpenNormalSubgroup.comap f hf N).toSubgroup N.toSubgroup f le_rfl)).comp
+        (proj R G (Iwasawalib.OpenNormalSubgroup.comap f hf N)) := proj_comp_lift ..
 
 @[simp]
 theorem map_single (g : G) (r : R) : map R f hf (single R G g r) = single R H (f g) r := by
@@ -385,7 +389,7 @@ theorem map_comp_of : (map R f hf : R⟦G⟧ →* R⟦H⟧).comp (of R G) = (of 
 
 @[simp]
 theorem augmentation_map (x : R⟦G⟧) : augmentation R H (map R f hf x) = augmentation R G x := by
-  have h : OpenNormalSubgroup.comap f hf ⊤ = ⊤ := by
+  have h : Iwasawalib.OpenNormalSubgroup.comap f hf ⊤ = ⊤ := by
     ext x
     exact propext_iff.1 congr(x ∈ $(Subgroup.comap_top f))
   rw [augmentation, AlgHom.comp_apply, ← (proj R H _).comp_apply, proj_comp_map,

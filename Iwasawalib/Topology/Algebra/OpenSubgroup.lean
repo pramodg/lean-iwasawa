@@ -34,17 +34,17 @@ theorem mem_toSubgroup : g ∈ (U : Subgroup G) ↔ g ∈ U := Iff.rfl
 @[to_additive]
 instance instTop : Top (OpenNormalSubgroup G) := ⟨⟨⊤, inferInstanceAs (⊤ : Subgroup G).Normal⟩⟩
 
-@[to_additive (attr := simp)]
-theorem mem_top (x : G) : x ∈ (⊤ : OpenNormalSubgroup G) := trivial
+@[to_additive (attr := simp) Iwasawalib.OpenNormalAddSubgroup.mem_top]
+theorem _root_.Iwasawalib.OpenNormalSubgroup.mem_top (x : G) : x ∈ (⊤ : OpenNormalSubgroup G) := trivial
 
-@[to_additive (attr := simp, norm_cast)]
-theorem coe_top : ((⊤ : OpenNormalSubgroup G) : Set G) = Set.univ := rfl
+@[to_additive (attr := simp, norm_cast) Iwasawalib.OpenNormalAddSubgroup.coe_top]
+theorem _root_.Iwasawalib.OpenNormalSubgroup.coe_top : ((⊤ : OpenNormalSubgroup G) : Set G) = Set.univ := rfl
 
 @[to_additive (attr := simp)]
 theorem toOpenSubgroup_top : (⊤ : OpenNormalSubgroup G).toOpenSubgroup = ⊤ := rfl
 
-@[to_additive (attr := norm_cast)]
-theorem toSubgroup_top : ((⊤ : OpenNormalSubgroup G) : Subgroup G) = ⊤ := rfl
+@[to_additive (attr := norm_cast) Iwasawalib.OpenNormalAddSubgroup.toAddSubgroup_top]
+theorem _root_.Iwasawalib.OpenNormalSubgroup.toSubgroup_top : ((⊤ : OpenNormalSubgroup G) : Subgroup G) = ⊤ := rfl
 
 @[to_additive]
 instance instInhabited : Inhabited (OpenNormalSubgroup G) := ⟨⊤⟩
@@ -55,21 +55,24 @@ variable {H : Type*} [Group H] [TopologicalSpace H]
   (U : OpenNormalSubgroup G) (V : OpenNormalSubgroup H)
 
 /-- The product of two open normal subgroups as an open normal subgroup of the product group. -/
-@[to_additive prod /-- The product of two open normal subgroups as an open normal subgroup
+@[to_additive Iwasawalib.OpenNormalAddSubgroup.prod /-- The product of two open normal subgroups as an open normal subgroup
 of the product group. -/]
-def prod : OpenNormalSubgroup (G × H) :=
+def _root_.Iwasawalib.OpenNormalSubgroup.prod : OpenNormalSubgroup (G × H) :=
   ⟨U.toOpenSubgroup.prod V.toOpenSubgroup, U.toSubgroup.prod_normal V.toSubgroup⟩
 
-@[to_additive (attr := simp, norm_cast) coe_prod]
-theorem coe_prod : (U.prod V : Set (G × H)) = (U : Set G) ×ˢ (V : Set H) :=
+@[to_additive (attr := simp, norm_cast) Iwasawalib.OpenNormalAddSubgroup.coe_prod]
+theorem _root_.Iwasawalib.OpenNormalSubgroup.coe_prod :
+    (Iwasawalib.OpenNormalSubgroup.prod U V : Set (G × H)) = (U : Set G) ×ˢ (V : Set H) :=
   rfl
 
 @[to_additive (attr := simp) toOpenAddSubgroup_prod]
-theorem toOpenSubgroup_prod : (U.prod V).toOpenSubgroup = U.toOpenSubgroup.prod V.toOpenSubgroup :=
+theorem toOpenSubgroup_prod :
+    (Iwasawalib.OpenNormalSubgroup.prod U V).toOpenSubgroup = U.toOpenSubgroup.prod V.toOpenSubgroup :=
   rfl
 
-@[to_additive (attr := norm_cast) toAddSubgroup_prod]
-theorem toSubgroup_prod : (U.prod V : Subgroup (G × H)) = (U : Subgroup G).prod V :=
+@[to_additive (attr := norm_cast) Iwasawalib.OpenNormalAddSubgroup.toAddSubgroup_prod]
+theorem _root_.Iwasawalib.OpenNormalSubgroup.toSubgroup_prod :
+    (Iwasawalib.OpenNormalSubgroup.prod U V : Subgroup (G × H)) = (U : Subgroup G).prod V :=
   rfl
 
 end prod
@@ -83,8 +86,8 @@ instance instOrderTop : OrderTop (OpenNormalSubgroup G) where
 theorem toOpenSubgroup_le : U.toOpenSubgroup ≤ V.toOpenSubgroup ↔ U ≤ V :=
   Iff.rfl
 
-@[to_additive (attr := norm_cast)]
-theorem toSubgroup_le : (U : Subgroup G) ≤ (V : Subgroup G) ↔ U ≤ V :=
+@[to_additive (attr := norm_cast) Iwasawalib.OpenNormalAddSubgroup.toAddSubgroup_le]
+theorem _root_.Iwasawalib.OpenNormalSubgroup.toSubgroup_le : (U : Subgroup G) ≤ (V : Subgroup G) ↔ U ≤ V :=
   Iff.rfl
 
 section comap
@@ -93,35 +96,36 @@ variable {N : Type*} [Group N] [TopologicalSpace N]
 
 /-- The preimage of an `OpenNormalSubgroup` along a continuous `Monoid` homomorphism
   is an `OpenNormalSubgroup`. -/
-@[to_additive /-- The preimage of an `OpenNormalAddSubgroup` along a continuous `AddMonoid`
+@[to_additive Iwasawalib.OpenNormalAddSubgroup.comap /-- The preimage of an `OpenNormalAddSubgroup` along a continuous `AddMonoid`
 homomorphism is an `OpenNormalAddSubgroup`. -/]
-def comap (f : G →* N) (hf : Continuous f) (H : OpenNormalSubgroup N) : OpenNormalSubgroup G :=
+def _root_.Iwasawalib.OpenNormalSubgroup.comap (f : G →* N) (hf : Continuous f) (H : OpenNormalSubgroup N) : OpenNormalSubgroup G :=
   ⟨.comap f hf H.toOpenSubgroup, Subgroup.normal_comap f⟩
 
-@[to_additive (attr := simp, norm_cast)]
-theorem coe_comap (H : OpenNormalSubgroup N) (f : G →* N) (hf : Continuous f) :
-    (H.comap f hf : Set G) = f ⁻¹' H :=
+@[to_additive (attr := simp, norm_cast) Iwasawalib.OpenNormalAddSubgroup.coe_comap]
+theorem _root_.Iwasawalib.OpenNormalSubgroup.coe_comap (H : OpenNormalSubgroup N) (f : G →* N) (hf : Continuous f) :
+    (Iwasawalib.OpenNormalSubgroup.comap f hf H : Set G) = f ⁻¹' H :=
   rfl
 
 @[to_additive (attr := simp)]
 theorem toOpenSubgroup_comap (H : OpenNormalSubgroup N) (f : G →* N) (hf : Continuous f) :
-    (H.comap f hf).toOpenSubgroup = H.toOpenSubgroup.comap f hf :=
+    (Iwasawalib.OpenNormalSubgroup.comap f hf H).toOpenSubgroup = H.toOpenSubgroup.comap f hf :=
   rfl
 
-@[to_additive (attr := norm_cast)]
-theorem toSubgroup_comap (H : OpenNormalSubgroup N) (f : G →* N) (hf : Continuous f) :
-    (H.comap f hf : Subgroup G) = (H : Subgroup N).comap f :=
+@[to_additive (attr := norm_cast) Iwasawalib.OpenNormalAddSubgroup.toAddSubgroup_comap]
+theorem _root_.Iwasawalib.OpenNormalSubgroup.toSubgroup_comap (H : OpenNormalSubgroup N) (f : G →* N) (hf : Continuous f) :
+    (Iwasawalib.OpenNormalSubgroup.comap f hf H : Subgroup G) = (H : Subgroup N).comap f :=
   rfl
 
-@[to_additive (attr := simp)]
-theorem mem_comap {H : OpenNormalSubgroup N} {f : G →* N} {hf : Continuous f} {x : G} :
-    x ∈ H.comap f hf ↔ f x ∈ H :=
+@[to_additive (attr := simp) Iwasawalib.OpenNormalAddSubgroup.mem_comap]
+theorem _root_.Iwasawalib.OpenNormalSubgroup.mem_comap {H : OpenNormalSubgroup N} {f : G →* N} {hf : Continuous f} {x : G} :
+    x ∈ Iwasawalib.OpenNormalSubgroup.comap f hf H ↔ f x ∈ H :=
   Iff.rfl
 
-@[to_additive]
-theorem comap_comap {P : Type*} [Group P] [TopologicalSpace P] (K : OpenNormalSubgroup P)
+@[to_additive Iwasawalib.OpenNormalAddSubgroup.comap_comap]
+theorem _root_.Iwasawalib.OpenNormalSubgroup.comap_comap {P : Type*} [Group P] [TopologicalSpace P] (K : OpenNormalSubgroup P)
     (f₂ : N →* P) (hf₂ : Continuous f₂) (f₁ : G →* N) (hf₁ : Continuous f₁) :
-    (K.comap f₂ hf₂).comap f₁ hf₁ = K.comap (f₂.comp f₁) (hf₂.comp hf₁) :=
+    Iwasawalib.OpenNormalSubgroup.comap f₁ hf₁ (Iwasawalib.OpenNormalSubgroup.comap f₂ hf₂ K) =
+      Iwasawalib.OpenNormalSubgroup.comap (f₂.comp f₁) (hf₂.comp hf₁) K :=
   rfl
 
 end comap

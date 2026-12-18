@@ -18,8 +18,8 @@ public import Mathlib.FieldTheory.Galois.Abelian
 
 /-! ### Product of a family of group homomorphisms (should go mathlib) -/
 
-@[to_additive]
-theorem MonoidHom.ker_pi {M ι : Type*} {N : ι → Type*} [Group M] [∀ i, MulOneClass (N i)]
+@[to_additive Iwasawalib.AddMonoidHom.ker_pi]
+theorem Iwasawalib.MonoidHom.ker_pi {M ι : Type*} {N : ι → Type*} [Group M] [∀ i, MulOneClass (N i)]
     (f : (i : ι) → (M →* N i)) : (MonoidHom.pi f).ker = ⨅ i, (f i).ker := by
   ext x
   simp [funext_iff (f := MonoidHom.pi f x)]
@@ -31,7 +31,7 @@ namespace IntermediateField
 variable {F K ι : Type*} [Field F] [Field K] [Algebra F K] (E : (i : ι) → IntermediateField F K)
 
 /-- TODO: go mathlib -/
-theorem fixingSubgroup_iSup : (⨆ i, E i).fixingSubgroup = ⨅ i, (E i).fixingSubgroup := by
+theorem _root_.Iwasawalib.IntermediateField.fixingSubgroup_iSup : (⨆ i, E i).fixingSubgroup = ⨅ i, (E i).fixingSubgroup := by
   ext
   simp [← Subgroup.zpowers_le, ← IntermediateField.le_iff_le]
 
@@ -48,7 +48,8 @@ theorem continuous_piRestrictNormalHom : Continuous (piRestrictNormalHom E) :=
   continuous_pi fun i ↦ InfiniteGalois.restrictNormalHom_continuous (E i)
 
 theorem ker_piRestrictNormalHom : (piRestrictNormalHom E).ker = (⨆ i, E i).fixingSubgroup := by
-  simp_rw [piRestrictNormalHom, MonoidHom.ker_pi, restrictNormalHom_ker, fixingSubgroup_iSup]
+  simp_rw [piRestrictNormalHom, Iwasawalib.MonoidHom.ker_pi, restrictNormalHom_ker,
+    Iwasawalib.IntermediateField.fixingSubgroup_iSup]
 
 theorem injective_piRestrictNormalHom_of_iSup_eq_top (h : ⨆ i, E i = ⊤) :
     Function.Injective (piRestrictNormalHom E) := by
@@ -89,7 +90,7 @@ end Normal
 
 section IsAbelianGalois
 
-instance isAbelianGalois_iSup [∀ i, IsAbelianGalois F (E i)] :
+instance _root_.Iwasawalib.IntermediateField.isAbelianGalois_iSup [∀ i, IsAbelianGalois F (E i)] :
     IsAbelianGalois F (⨆ i, E i : IntermediateField F K) := by
   set L := ⨆ i, E i
   suffices IsMulCommutative Gal(L/F) by
@@ -106,7 +107,7 @@ instance isAbelianGalois_sup (E1 E2 : IntermediateField F K) [IsAbelianGalois F 
     | 0 => inferInstanceAs (IsAbelianGalois F E1)
     | 1 => inferInstanceAs (IsAbelianGalois F E2)
   have : E1 ⊔ E2 = ⨆ i, E i := by apply le_antisymm <;> simp [le_iSup_iff, iSup_le_iff, E]
-  convert isAbelianGalois_iSup E
+  convert Iwasawalib.IntermediateField.isAbelianGalois_iSup E
 
 end IsAbelianGalois
 
@@ -124,7 +125,7 @@ theorem _root_.IsAbelianGalois.of_algEquiv
   exact ⟨⟩
 
 /-- TODO: go mathlib -/
-theorem _root_.IsAbelianGalois.of_equiv_equiv
+theorem _root_.Iwasawalib.IsAbelianGalois.of_equiv_equiv
     {F E : Type*} [Field F] [Field E] [Algebra F E]
     {M N : Type*} [Field M] [Field N] [Algebra M N]
     {f : F ≃+* M} {g : E ≃+* N}

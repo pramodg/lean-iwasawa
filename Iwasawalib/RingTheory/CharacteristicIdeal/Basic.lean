@@ -228,7 +228,7 @@ theorem Module.IsTorsion.charIdeal_prod
     [AddCommGroup P] [Module A P] [Module.Finite A M] [Module.Finite A P]
     (HM : Module.IsTorsion A M) (HP : Module.IsTorsion A P) :
     Module.charIdeal A (M × P) = Module.charIdeal A M * Module.charIdeal A P :=
-  (HM.prod HP).charIdeal_eq_mul_of_exact _ _
+  (Iwasawalib.Module.IsTorsion.prod HM HP).charIdeal_eq_mul_of_exact _ _
     LinearMap.inl_injective LinearMap.snd_surjective .inl_snd
 
 theorem Module.charIdeal_eq_one_of_subsingleton

@@ -87,7 +87,7 @@ theorem Module.IsTorsion.exact
   rw [Module.isTorsion_iff_subsingleton_localizedModule_nonZeroDivisors] at h1 h2 ⊢
   exact (LocalizedModule.map_exact (nonZeroDivisors A) f g hfg).subsingleton
 
-theorem Module.IsTorsion.prod
+theorem Iwasawalib.Module.IsTorsion.prod
     {A : Type*} [CommRing A] {M : Type*} [AddCommGroup M] [Module A M]
     {M'' : Type*} [AddCommGroup M''] [Module A M'']
     (h1 : Module.IsTorsion A M) (h2 : Module.IsTorsion A M'') : Module.IsTorsion A (M × M'') :=
